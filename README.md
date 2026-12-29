@@ -1,32 +1,26 @@
-# terraform
+# Find an Amazon Linux AMI with Terraform
 
-# AWS VPC with Bastion Host
+This demo shows how Terraform can **look up existing information in AWS** with a data source, then use that information to create a resource.
 
-Terraform configuration for an AWS demo environment in `us-east-1`. It creates a VPC with public and private subnets, an internet gateway, an EC2 bastion host, and a private EC2 instance.
+## What data does Terraform find?
 
-## Prerequisites
+The `aws_ami` data source searches in **us-east-1** for the most recent Amazon Linux 2023 image owned by Amazon. It filters for EBS-backed, HVM, x86_64 images and returns the matching AMI's ID.
 
-- Terraform 1.7+
-- AWS CLI configured with valid credentials
-- An existing EC2 key pair in `us-east-1`
+That ID is exposed as the `amzon_linux_2023_ami_id` output and used by the EC2 instance configuration. The demo creates one `t2.micro` instance from the selected image.
 
-## Deploy
+## Run the demo
 
-```bash
+With AWS credentials configured, run these commands from the `terraform` directory:
+
+```shell
 terraform init
-terraform plan -out=tfplan
-terraform apply tfplan
+terraform apply
 ```
 
-Set the required variables interactively, or add them to `terraform.tfvars`:
+Review the plan and type `yes` to approve. Applying creates an AWS resource and may incur charges.
 
-```hcl
-admin_cidr    = "YOUR_PUBLIC_IP/32"
-key_pair_name = "YOUR_KEY_PAIR_NAME"
-```
+## Screenshots
 
-## Destroy
+![Terraform initialization](assets/1.png)
 
-```bash
-terraform destroy
-```
+![Terraform apply showing the AMI ID output](assets/2.png)
