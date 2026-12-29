@@ -1,21 +1,24 @@
 # Terraform working directory
 .terraform/
+.terraform.lock.hcl
 
-# Terraform state and lock files
+# Terraform state
 *.tfstate
 *.tfstate.*
-.terraform.tfstate.lock.info
 
-# Terraform plans and crash logs
+# Terraform plans
 *.tfplan
+*.tfplan.*
+
+# Crash logs
 crash.log
 crash.*.log
 
-# Local variable files
+# Variable files
 *.tfvars
 *.tfvars.json
 
-# Terraform CLI configuration
+# CLI configuration
 .terraformrc
 terraform.rc
 
